@@ -1,0 +1,79 @@
+@startuml
+title Pillar 2 Standalone MVP - Swimlane Flowchart
+
+|Data Sources|
+start
+:Team Scope
+(default analysis subject);
+:Predefined Source Scope
+(repos / channels / root pages);
+:GitHub Scope
+(org / repos / members);
+:Slack Scope
+(workspace / target channels);
+:Confluence Scope
+(space / root parent page);
+:Review Context
+(team / developer / time range);
+
+|Pillar 2 System|
+:Create analysis request;
+:Select analysis target;
+:Load predefined source scope;
+:Build team-scoped candidate graph;
+note right
+  Preferred for tightly managed
+  project environments:
+  - better relevance
+  - lower noise
+  - clearer governance boundaries
+  - easier human validation
+end note
+:Collect data from configured GitHub scope;
+:Collect data from configured Slack scope;
+:Collect data from configured Confluence scope;
+:Collect raw data from configured sources;
+:Normalize and aggregate signals;
+
+|AI Analysis|
+:Extract work signals;
+note right
+  Examples:
+  - delivery consistency
+  - review participation
+  - communication cadence
+  - mentoring/support behavior
+end note
+:Analyze recurring patterns and trends;
+:Generate draft insight report;
+:Generate KPT and action recommendations;
+
+|Pillar 2 System|
+:Assemble draft package;
+:Save draft report and evidence links;
+
+|Manager / Lead|
+:Review AI-generated draft;
+if (Draft valid in context?) then (yes)
+  :Edit / confirm / finalize;
+else (no)
+  :Reject or revise draft;
+endif
+
+|Pillar 2 System|
+if (Confirmed?) then (yes)
+  :Publish final feedback report;
+  :Store confirmed review history;
+else (no)
+  :Return draft for another review round;
+endif
+
+|Manager / Lead|
+if (Confirmed?) then (yes)
+  :Use in 1:1 / retrospective / coaching;
+else (no)
+  :Re-open review cycle;
+endif
+stop
+
+@enduml
